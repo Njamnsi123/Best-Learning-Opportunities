@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Best Learning Opportunities</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <div class="brand">MiroTech</div>
+      <nav class="main-nav">
+        <a href="#" class="nav-link">Home</a>
+        <a href="#" class="nav-link">Product</a>
+        <a href="#" class="nav-link">Pricing</a>
+        <a href="#" class="nav-link">Contact</a>
+      </nav>
+      <div class="auth-cta">
+        <a href="#" class="login">Login</a>
+        <a href="#" class="btn btn-primary small">Join Us <span class="arrow">→</span></a>
+      </div>
+      <button class="hamburger" aria-label="Open Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <p class="eyebrow">Join Us</p>
+        <h1 class="headline">Best Learning<br/>Opportunities</h1>
+        <p class="subcopy">
+          We know how large objects will act, but things on a small scale just do not act that way.
+        </p>
+        <div class="cta-row">
+          <a href="#" class="btn btn-primary">Get Quote Now</a>
+          <a href="#" class="btn btn-ghost">Learn More</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature Cards -->
+    <section class="features">
+      <div class="container cards">
+        <article class="card">
+          <div class="icon" data-tint="#FEE4E2">📘</div>
+          <h3 class="card-title">Books Liberary</h3>
+          <p class="card-text">
+            The gradual accumulation of information about atomic and small-scale behaviour...
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="icon" data-tint="#E7F8EC">📊</div>
+          <h3 class="card-title">Market Analysis</h3>
+          <p class="card-text">
+            The gradual accumulation of information about atomic and small-scale behaviour...
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="icon" data-tint="#E8F1FF">🖥️</div>
+          <h3 class="card-title">2,769 online courses</h3>
+          <p class="card-text">
+            The gradual accumulation of information about atomic and small-scale behaviour...
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Simple mobile menu toggle (no framework)
+    const hamburger = document.querySelector('.hamburger');
+    const nav = document.querySelector('.main-nav');
+    const auth = document.querySelector('.auth-cta');
+    hamburger.addEventListener('click', () => {
+      nav.classList.toggle('open');
+      auth.classList.toggle('open');
+      hamburger.classList.toggle('open');
+    });
+
+    // Icon tinted circles
+    document.querySelectorAll('.icon').forEach(el => {
+      const tint = el.getAttribute('data-tint') || '#EEF2FF';
+      el.style.background = tint;
+    });
+  </script>
+</body>
+</html>

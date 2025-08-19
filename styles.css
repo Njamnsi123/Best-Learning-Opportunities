@@ -1,0 +1,239 @@
+/* ---------- Base ---------- */
+:root{
+  --bg:#0f1b2d;
+  --bg-2:#12233a;
+  --card:#ffffff;
+  --text:#e6eefc;
+  --muted:#b8c4d9;
+  --primary:#2f80ed;
+  --primary-600:#2b73d3;
+  --outline:#33507a;
+}
+
+*{box-sizing:border-box}
+
+html,body{
+  height:100%;
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,'Helvetica Neue',Arial,sans-serif;
+  line-height:1.6;
+}
+
+a{color:inherit;text-decoration:none}
+
+.container{
+  width:min(1120px, 92%);
+  margin-inline:auto;
+}
+
+/* ---------- Header ---------- */
+.site-header{
+  position:sticky;
+  top:0;
+  background:var(--bg);
+  border-bottom:1px solid rgba(255,255,255,.04);
+  /* z-index:10; */
+}
+
+.nav{
+  display:flex;
+  align-items:center;
+  justify-content: center; 
+  gap:24px;
+  padding:22px 0;
+}
+
+.brand{
+  margin-right:auto;
+  font-weight:800;
+  font-size:22px;
+  letter-spacing:.3px;
+}
+
+.main-nav{
+  /* margin-left:auto; */
+  display:flex;
+  align-items: center;
+  justify-content: center;
+  gap:28px;
+  margin: 0;
+}
+
+.nav-link{
+  color:var(--muted);
+  font-weight:500;
+  font-size:14.5px;
+  display:flex;
+  align-items: center;
+  justify-content: center;
+}
+.nav-link:hover{ color:var(--text) }
+
+.auth-cta{
+  display:flex;
+  align-items:center;
+  gap:18px;
+  margin-left:12px;
+}
+.auth-cta .login{
+  color:var(--muted);
+  font-weight:500;
+  font-size:14.5px;
+}
+.auth-cta .login:hover{ color:var(--text) }
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:14px 18px;
+  border-radius:6px;
+  font-weight:600;
+  font-size:14.5px;
+  border:1px solid transparent;
+  transition:.2s ease;
+  white-space:nowrap;
+}
+.btn.small{ padding:10px 14px }
+
+.btn-primary{
+  background:var(--primary);
+  color:#fff;
+  box-shadow:0 8px 16px rgba(47,128,237,.28);
+}
+.btn-primary:hover{ background:var(--primary-600) }
+
+.btn-ghost{
+  border:1px solid var(--outline);
+  color:#cfe1ff;
+  background:transparent;
+}
+.btn-ghost:hover{
+  border-color:#3e6096;
+  background:rgba(255,255,255,.02);
+}
+
+.btn .arrow{ margin-left:8px; }
+
+.hamburger{
+  display:none;
+  width:42px;
+  height:42px;
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:8px;
+  background:transparent;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+}
+.hamburger span{
+  display:block;
+  width:18px;
+  height:2px;
+  background:#cfe1ff;
+  transition:.2s;
+}
+.hamburger.open span:nth-child(1){ transform:translateY(6px) rotate(45deg)}
+.hamburger.open span:nth-child(2){ opacity:0}
+.hamburger.open span:nth-child(3){ transform:translateY(-6px) rotate(-45deg)}
+
+/* ---------- Hero ---------- */
+.hero{
+  padding:88px 0 44px;
+  text-align:center;
+}
+
+.eyebrow{
+  color:#7fb2ff;
+  font-weight:600;
+  margin:8px 0 12px;
+}
+
+.headline{
+  font-size:56px;
+  line-height:1.12;
+  font-weight:800;
+  letter-spacing:.2px;
+  margin:0 0 16px;
+}
+
+.subcopy{
+  max-width:760px;
+  margin:0 auto 28px;
+  color:var(--muted);
+  font-size:17px;
+}
+
+.cta-row{
+  display:flex;
+  gap:14px;
+  align-items:center;
+  justify-content:center;
+}
+
+/* ---------- Features / Cards ---------- */
+.features{
+  padding:56px 0 96px;
+}
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:28px;
+}
+
+.card{
+  background:var(--card);
+  color:#0d1726;
+  border-radius:8px;
+  padding:28px;
+  box-shadow:0 8px 20px rgba(8,15,35,.18);
+}
+
+.icon{
+  width:56px;
+  height:56px;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  font-size:26px;
+  margin-bottom:16px;
+}
+
+.card-title{
+  font-size:16px;
+  font-weight:700;
+  margin:0 0 10px;
+}
+
+.card-text{
+  color:#4b5565;
+  font-size:14.5px;
+  line-height:1.7;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px){
+  .headline{ font-size:42px }
+  .cards{ grid-template-columns:1fr 1fr }
+}
+
+@media (max-width: 720px){
+  .main-nav, .auth-cta{ display:none }
+  .hamburger{ display:inline-flex; margin-left:auto }
+  .main-nav.open, .auth-cta.open{
+    display:flex;
+    position:absolute;
+    left:0; right:0;
+    top:64px;
+    padding:14px 4%;
+    gap:16px;
+    background:var(--bg);
+    border-top:1px solid rgba(255,255,255,.05);
+    flex-direction:column;
+  }
+  .auth-cta.open{ top: auto; bottom: auto }
+  .headline{ font-size:34px }
+  .cards{ grid-template-columns:1fr }
+}
